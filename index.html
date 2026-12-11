@@ -137,6 +137,7 @@ const sfx={
   bad:()=>tone(150,.2,'sawtooth',.05,0,90),
   pop:n=>{const k=Math.min(2+Math.floor(n/3),8);for(let i=0;i<k;i++)tone(380+i*110,.08,'square',.055,i*.04)},
   undo:()=>tone(700,.14,'triangle',.08,0,280),
+  desel:()=>tone(520,.07,'triangle',.06,0,380),
   win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.2,'square',.06,i*.12)),
   over:()=>[392,330,262,196].forEach((f,i)=>tone(f,.28,'triangle',.08,i*.2))
 };
@@ -208,7 +209,7 @@ bd.addEventListener('click',e=>{
   if(grp.length<2){sel=[];sfx.bad();render();msg('ช่องเดี่ยว กดไม่ได้ ต้องมีตัวเดียวกันติดกันอย่างน้อย 2 ช่อง');return}
   const already=sel.some(([a,b])=>a===x&&b===y);
   if(oneTap||already){remove(grp)}
-  else{sel=grp;sfx.sel(grp.length);render();msg(`เลือก ${grp.length} ช่อง = +${pts(grp.length)} คะแนน · แตะอีกครั้งเพื่อเก็บ`)}
+  else{sel=grp;sfx.sel(grp.length);render();msg(`เลือก ${grp.length} ช่อง = +${pts(grp.length)} คะแนน · แตะซ้ำเพื่อเก็บ แตะที่ว่างเพื่อยกเลิก`)}
 });
 let cfFn=null;
 const inGame=()=>(hist.length>0||score>0)&&!$('dlg').classList.contains('show')&&anyMove();
@@ -228,7 +229,11 @@ $('sK').onchange=()=>{sfx.click();const nk=+$('sK').value;if(nk===K)return;
     ()=>{K=nk;save('k',K);newGame();msg(`เกมใหม่ ระดับ ${LV[K]} (${K} ตัวอักษร)`)},
     ()=>{$('sK').value=K})};
 $('bTap').onclick=()=>{sfx.click();oneTap=!oneTap;save('tap',oneTap);render();msg(oneTap?'แตะครั้งเดียวเก็บทันที':'แตะครั้งแรกเพื่อดูคะแนน แตะซ้ำเพื่อเก็บ')};
-$('wrap').addEventListener('click',e=>{if(e.target===wrap||e.target===bd){if(sel.length){sel=[];render()}}});
+document.addEventListener('click',e=>{
+  if(!sel.length)return;const t=e.target;
+  if(t.closest('.c:not(.e)')||t.closest('button,select,label,.dlg'))return;
+  sel=[];sfx.desel();render();msg('ยกเลิกการเลือกแล้ว');
+});
 let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(fit,60)});ro.observe(wrap);
 document.addEventListener('gesturestart',e=>e.preventDefault());
 
