@@ -206,7 +206,7 @@ bd.addEventListener('click',e=>{
   else{sel=grp;sfx.sel(grp.length);render();msg(`เลือก ${grp.length} ช่อง = +${pts(grp.length)} คะแนน · แตะอีกครั้งเพื่อเก็บ`)}
 });
 let cfFn=null;
-const inGame=()=>!!hist.length&&!$('dlg').classList.contains('show')&&anyMove();
+const inGame=()=>(hist.length>0||score>0)&&!$('dlg').classList.contains('show')&&anyMove();
 function ask(h,p,fn){if(!inGame()){fn();return}$('cfH').textContent=h;$('cfP').textContent=p;cfFn=fn;$('cf').classList.add('show');setTimeout(()=>$('cfN').focus(),0)}
 $('cfY').onclick=()=>{sfx.click();$('cf').classList.remove('show');const f=cfFn;cfFn=null;if(f)f()};
 $('cfN').onclick=()=>{sfx.click();$('cf').classList.remove('show');cfFn=null};
