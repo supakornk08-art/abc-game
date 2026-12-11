@@ -101,13 +101,10 @@ button:disabled{color:var(--sh);text-shadow:1px 1px #fff}
 .st{display:flex;gap:3px;padding-top:4px;font-size:13px}
 .st>div{padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st .f{flex:1}
-.cnt{display:flex;gap:10px;flex-wrap:wrap}
-.cnt i{font-style:normal;font-weight:700}
 @media(max-width:600px){.st{flex-wrap:wrap}.dd{order:5}.st .f{flex-basis:100%}.menu button{padding:0 10px}}
 </style>
 <div class="st">
   <div class="sunk f" id="msg">แตะกลุ่มตัวอักษรเดียวกันที่ติดกัน</div>
-  <div class="sunk cnt" id="cnt"></div>
   <div class="sunk">สถิติ <b id="best">0</b></div>
 </div>
 
@@ -199,8 +196,6 @@ function render(){
     if(!v){h+='<div class="c e"></div>';continue}
     h+=`<div class="c${ss.has(x+','+y)?' s':''}" data-x="${x}" data-y="${y}" style="background:${COL[v]};--k:${COL[v]}"><span>${v}</span></div>`}
   bd.innerHTML=h;
-  const cnt={};for(const v of g.flat())if(v)cnt[v]=(cnt[v]||0)+1;
-  $('cnt').innerHTML=LET.slice(0,K).split('').map(l=>`<span>${l}:<i>${cnt[l]||0}</i></span>`).join('');
   $('sc').textContent=score.toLocaleString();
   $('best').textContent=Math.max(load('best'+K,0),score).toLocaleString();
   $('bUndo').disabled=!hist.length;
