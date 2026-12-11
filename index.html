@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>เกม ABC</title>
+<meta name="claude:search" content="A remake of the classic Windows-era 'ABC' block game, also known as SameGame. Tap a group of touching tiles with the same letter and colour to clear them; bigger groups score more. Retro grey window on a teal desktop, playable on iPhone and iPad.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="เกม ABC">
+<meta name="theme-color" content="#008080">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+/* VOICE: nostalgic, playful, 1998 office PC
+   IDEA: the old Windows 98 game window sitting on a teal desktop
+   PICTURE: the board itself, as large as the screen allows
+   COLOUR/TYPE: teal desktop, grey bevel chrome, navy title bar, pure RGB tiles; Tahoma-style UI
+   LAYOUT: window fills the screen; menu row, board, status bar */
+:root{color-scheme:light;--desk:#008080;--face:#c0c0c0;--hi:#fff;--sh:#808080;--dk:#000}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--desk);overflow:hidden;overscroll-behavior:none}
+body{font:14px/1.3 Tahoma,"Segoe UI","Thonburi","Sukhumvit Set",sans-serif;color:#000;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.desk{position:fixed;inset:0;padding:max(env(safe-area-inset-top),8px) max(env(safe-area-inset-right),8px) max(env(safe-area-inset-bottom),8px) max(env(safe-area-inset-left),8px);display:flex}
+.win{flex:1;display:flex;flex-direction:column;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--sh),inset 1px 1px #dfdfdf;padding:3px;max-width:1400px;margin:auto;width:100%;height:100%}
+.bevel{border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--sh)}
+.sunk{border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);box-shadow:inset 1px 1px var(--dk)}
+</style>
+</head>
+<body>
+<div class="desk">
+<div class="win">
+
+<style>
+.tb{display:flex;align-items:center;gap:6px;height:26px;padding:0 3px 0 5px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:700}
+.tb .ic{width:18px;height:18px;border-radius:3px;background:#ff2bd6;display:grid;place-items:center;font:900 9px Arial;color:#fff;box-shadow:inset 0 0 0 1px #000}
+.tb .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .x{width:22px;height:20px;background:var(--face);color:#000;display:grid;place-items:center;font:700 13px Arial}
+</style>
+<div class="tb"><span class="ic">ABC</span><span class="t">เกม ABC</span><span class="x bevel">?</span></div>
+
+<style>
+.menu{display:flex;flex-wrap:wrap;gap:4px;padding:5px 2px}
+button{font:inherit;color:#000;background:var(--face);min-height:40px;padding:0 14px;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--sh),inset 1px 1px #dfdfdf;border-radius:0;touch-action:manipulation}
+button:active,button.on{border-color:var(--dk) var(--hi) var(--hi) var(--dk);box-shadow:inset 1px 1px var(--sh)}
+button:focus-visible{outline:1px dotted #000;outline-offset:-6px}
+button:disabled{color:var(--sh);text-shadow:1px 1px #fff}
+.menu .sp{flex:1}
+.score{display:flex;align-items:center;gap:10px;padding:0 10px;min-height:40px;font-weight:700;white-space:nowrap}
+.score b{font:700 20px "Courier New",monospace;background:#000;color:#ff2020;padding:1px 6px;letter-spacing:1px}
+</style>
+<div class="menu">
+  <button id="bNew">เกมใหม่</button>
+  <button id="bUndo" disabled>ย้อน</button>
+  <button id="bK">ตัวอักษร: 5</button>
+  <button id="bTap" aria-pressed="false">แตะครั้งเดียว</button>
+  <span class="sp"></span>
+  <span class="score">คะแนน <b id="sc">0</b></span>
+</div>
+
+<style>
+.wrap{flex:1;min-height:0;display:grid;place-items:center;background:#000;padding:4px;position:relative}
+.board{display:grid;gap:0;touch-action:manipulation}
+.c{width:var(--t);height:var(--t);display:grid;place-items:center;font:900 calc(var(--t)*.55)/1 Arial,Helvetica,sans-serif;color:#000;border:max(1px,calc(var(--t)*.08)) solid;border-color:rgba(255,255,255,.75) rgba(0,0,0,.55) rgba(0,0,0,.55) rgba(255,255,255,.75);cursor:pointer}
+.c span{display:grid;place-items:center;width:72%;height:72%;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.c.e{background:#000!important;border-color:#000;cursor:default}
+.c.s{background:#000!important;color:var(--k);border-color:var(--k)}
+.c.s span{background:none;box-shadow:inset 0 0 0 1px var(--k)}
+.c.pop{animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:.3}}
+</style>
+<div class="wrap sunk" id="wrap"><div class="board" id="bd"></div>
+
+<style>
+.dlg{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.45);padding:12px}
+.dlg.show{display:grid}
+.dlg .box{background:var(--face);width:min(340px,100%);padding:3px}
+.dlg .in{padding:16px 16px 14px;text-align:center}
+.dlg h2{margin:0 0 6px;font-size:22px}
+.dlg p{margin:4px 0 14px;font-size:15px}
+.dlg .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+</style>
+<div class="dlg" id="dlg"><div class="box bevel"><div class="tb"><span class="ic">ABC</span><span class="t" id="dT">จบเกม</span></div><div class="in"><h2 id="dH"></h2><p id="dP"></p><div class="row"><button id="dNew">เล่นอีกรอบ</button><button id="dClose">ดูกระดาน</button></div></div></div></div>
+</div>
+
+<style>
+.st{display:flex;gap:3px;padding-top:4px;font-size:13px}
+.st>div{padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .f{flex:1}
+.cnt{display:flex;gap:10px;flex-wrap:wrap}
+.cnt i{font-style:normal;font-weight:700}
+@media(max-width:600px){.st{flex-wrap:wrap}.st .f{flex-basis:100%}.menu button{padding:0 10px}}
+</style>
+<div class="st">
+  <div class="sunk f" id="msg">แตะกลุ่มตัวอักษรเดียวกันที่ติดกัน</div>
+  <div class="sunk cnt" id="cnt"></div>
+  <div class="sunk">สถิติ <b id="best">0</b></div>
+</div>
+
+</div>
+</div>
+
+<script>
+{
+const COL={A:'#ff2424',B:'#2c4dff',C:'#18c818',D:'#ffff00',E:'#ff2bd6',F:'#00e5ff'};
+const LET='ABCDEF';
+const $=id=>document.getElementById(id);
+const bd=$('bd'),wrap=$('wrap');
+let W=20,H=10,K=5,g=[],score=0,hist=[],sel=[],oneTap=false,popped=new Set();
+
+const load=(k,d)=>{try{const v=localStorage.getItem('abc98_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('abc98_'+k,JSON.stringify(v))}catch(e){}};
+K=load('k',5);oneTap=load('tap',false);
+
+function dims(){const r=wrap.getBoundingClientRect();return r.width>=r.height*1.15?[20,10]:(r.height>=r.width*1.3?[10,16]:[14,12])}
+function newGame(){
+  [W,H]=dims();
+  g=Array.from({length:W},()=>Array.from({length:H},()=>LET[Math.floor(Math.random()*K)]));
+  score=0;hist=[];sel=[];popped=new Set();
+  $('dlg').classList.remove('show');
+  save('game',{W,H,K,g,score});
+  fit();render();msg('แตะกลุ่มตัวอักษรเดียวกันที่ติดกัน');
+}
+function group(x,y){
+  const v=g[x]&&g[x][y];if(!v)return[];
+  const seen=new Set([x+','+y]),out=[],st=[[x,y]];
+  while(st.length){const[a,b]=st.pop();out.push([a,b]);
+    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=a+dx,ny=b+dy,k=nx+','+ny;
+      if(nx>=0&&nx<W&&ny>=0&&ny<H&&!seen.has(k)&&g[nx][ny]===v){seen.add(k);st.push([nx,ny])}}}
+  return out;
+}
+const pts=n=>(n-2)*(n-2);
+function remove(cells){
+  hist.push({g:g.map(c=>c.slice()),score});if(hist.length>50)hist.shift();
+  const before=new Set();
+  for(const[x,y]of cells)g[x][y]=null;
+  g=g.map(c=>{const f=c.filter(Boolean);while(f.length<H)f.push(null);return f});
+  const cols=g.filter(c=>c[0]);while(cols.length<W)cols.push(Array(H).fill(null));g=cols;
+  score+=pts(cells.length);sel=[];
+  const left=g.flat().filter(Boolean).length;
+  if(left===0)score+=1000;
+  save('game',{W,H,K,g,score});
+  render();check(left,cells.length);
+}
+function anyMove(){for(let x=0;x<W;x++)for(let y=0;y<H;y++){const v=g[x][y];if(!v)continue;if((x+1<W&&g[x+1][y]===v)||(y+1<H&&g[x][y+1]===v))return true}return false}
+function check(left,n){
+  if(anyMove()){msg(`เก็บไป ${n} ช่อง ได้ +${pts(n)} คะแนน`);return}
+  const bk='best'+K,best=load(bk,0),rec=score>best;if(rec)save(bk,score);
+  $('best').textContent=Math.max(best,score);
+  $('dT').textContent=left===0?'เคลียร์กระดาน!':'จบเกม';
+  $('dH').textContent=(rec?'สถิติใหม่! ':'')+score.toLocaleString()+' คะแนน';
+  $('dP').textContent=left===0?'เก็บหมดกระดาน ได้โบนัส +1,000':`เหลือ ${left} ช่องที่ไม่มีคู่แล้ว`;
+  setTimeout(()=>$('dlg').classList.add('show'),250);save('game',null);
+}
+function msg(t){$('msg').textContent=t}
+function fit(){
+  const r=wrap.getBoundingClientRect();
+  const t=Math.max(14,Math.floor(Math.min((r.width-12)/W,(r.height-12)/H)));
+  bd.style.setProperty('--t',t+'px');
+  bd.style.gridTemplateColumns=`repeat(${W},${t}px)`;
+}
+function render(){
+  const ss=new Set(sel.map(([x,y])=>x+','+y));let h='';
+  for(let y=H-1;y>=0;y--)for(let x=0;x<W;x++){const v=g[x][y];
+    if(!v){h+='<div class="c e"></div>';continue}
+    h+=`<div class="c${ss.has(x+','+y)?' s':''}" data-x="${x}" data-y="${y}" style="background:${COL[v]};--k:${COL[v]}"><span>${v}</span></div>`}
+  bd.innerHTML=h;
+  const cnt={};for(const v of g.flat())if(v)cnt[v]=(cnt[v]||0)+1;
+  $('cnt').innerHTML=LET.slice(0,K).split('').map(l=>`<span>${l}:<i>${cnt[l]||0}</i></span>`).join('');
+  $('sc').textContent=score.toLocaleString();
+  $('best').textContent=Math.max(load('best'+K,0),score).toLocaleString();
+  $('bUndo').disabled=!hist.length;
+  $('bK').textContent='ตัวอักษร: '+K;
+  $('bTap').classList.toggle('on',oneTap);$('bTap').setAttribute('aria-pressed',oneTap);
+}
+bd.addEventListener('click',e=>{
+  const c=e.target.closest('.c');if(!c||c.classList.contains('e'))return;
+  const x=+c.dataset.x,y=+c.dataset.y,grp=group(x,y);
+  if(grp.length<2){sel=[];render();msg('ช่องเดี่ยว กดไม่ได้ ต้องมีตัวเดียวกันติดกันอย่างน้อย 2 ช่อง');return}
+  const already=sel.some(([a,b])=>a===x&&b===y);
+  if(oneTap||already){remove(grp)}
+  else{sel=grp;render();msg(`เลือก ${grp.length} ช่อง = +${pts(grp.length)} คะแนน · แตะอีกครั้งเพื่อเก็บ`)}
+});
+$('bNew').onclick=newGame;
+$('dNew').onclick=newGame;
+$('dClose').onclick=()=>$('dlg').classList.remove('show');
+$('bUndo').onclick=()=>{const h=hist.pop();if(!h)return;g=h.g;score=h.score;sel=[];$('dlg').classList.remove('show');save('game',{W,H,K,g,score});render();msg('ย้อนกลับ 1 ตา')};
+$('bK').onclick=()=>{K=K>=6?3:K+1;save('k',K);newGame();msg(`เกมใหม่ ใช้ ${K} ตัวอักษร (ยิ่งน้อยยิ่งง่าย)`)};
+$('bTap').onclick=()=>{oneTap=!oneTap;save('tap',oneTap);render();msg(oneTap?'แตะครั้งเดียวเก็บทันที':'แตะครั้งแรกเพื่อดูคะแนน แตะซ้ำเพื่อเก็บ')};
+$('wrap').addEventListener('click',e=>{if(e.target===wrap||e.target===bd){if(sel.length){sel=[];render()}}});
+let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(fit,60)});ro.observe(wrap);
+document.addEventListener('gesturestart',e=>e.preventDefault());
+
+const saved=load('game',null);
+if(saved&&saved.g&&saved.K===K){({W,H,g,score}=saved);fit();render();msg('เล่นต่อจากเกมที่ค้างไว้')}
+else newGame();
+}
+</script>
+</body>
+</html>
