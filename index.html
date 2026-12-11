@@ -83,6 +83,7 @@ button:disabled{color:var(--sh);text-shadow:1px 1px #fff}
 .dlg p{margin:4px 0 14px;font-size:15px}
 .dlg .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 </style>
+<div class="dlg" id="cf"><div class="box bevel"><div class="tb"><span class="ic">ABC</span><span class="t">ยืนยัน</span></div><div class="in"><h2 id="cfH">เริ่มเกมใหม่?</h2><p id="cfP">เกมที่เล่นอยู่จะหายไป</p><div class="row"><button id="cfY">ใช่ (Yes)</button><button id="cfN">ไม่ (No)</button></div></div></div></div>
 <div class="dlg" id="dlg"><div class="box bevel"><div class="tb"><span class="ic">ABC</span><span class="t" id="dT">จบเกม</span></div><div class="in"><h2 id="dH"></h2><p id="dP"></p><div class="row"><button id="dNew">เล่นอีกรอบ</button><button id="dClose">ดูกระดาน</button></div></div></div></div>
 </div>
 
@@ -204,13 +205,18 @@ bd.addEventListener('click',e=>{
   if(oneTap||already){remove(grp)}
   else{sel=grp;sfx.sel(grp.length);render();msg(`เลือก ${grp.length} ช่อง = +${pts(grp.length)} คะแนน · แตะอีกครั้งเพื่อเก็บ`)}
 });
-$('bNew').onclick=()=>{sfx.click();newGame()};
+let cfFn=null;
+const inGame=()=>!!hist.length&&!$('dlg').classList.contains('show')&&anyMove();
+function ask(h,p,fn){if(!inGame()){fn();return}$('cfH').textContent=h;$('cfP').textContent=p;cfFn=fn;$('cf').classList.add('show');setTimeout(()=>$('cfN').focus(),0)}
+$('cfY').onclick=()=>{sfx.click();$('cf').classList.remove('show');const f=cfFn;cfFn=null;if(f)f()};
+$('cfN').onclick=()=>{sfx.click();$('cf').classList.remove('show');cfFn=null};
+$('bNew').onclick=()=>{sfx.click();ask('เริ่มเกมใหม่?',`คะแนนตอนนี้ ${score.toLocaleString()} จะหายไป`,newGame)};
 $('bSnd').onclick=()=>{snd=!snd;save('snd',snd);$('bSnd').textContent='เสียง: '+(snd?'เปิด':'ปิด');$('bSnd').classList.toggle('on',!snd);sfx.click()};
 $('bSnd').textContent='เสียง: '+(snd?'เปิด':'ปิด');$('bSnd').classList.toggle('on',!snd);
 $('dNew').onclick=()=>{sfx.click();newGame()};
 $('dClose').onclick=()=>$('dlg').classList.remove('show');
 $('bUndo').onclick=()=>{const h=hist.pop();if(!h)return;g=h.g;score=h.score;sel=[];sfx.undo();$('dlg').classList.remove('show');save('game',{W,H,K,g,score});render();msg('ย้อนกลับ 1 ตา')};
-$('bK').onclick=()=>{sfx.click();K=K>=6?3:K+1;save('k',K);newGame();msg(`เกมใหม่ ใช้ ${K} ตัวอักษร (ยิ่งน้อยยิ่งง่าย)`)};
+$('bK').onclick=()=>{sfx.click();const nk=K>=6?3:K+1;ask(`เปลี่ยนเป็น ${nk} ตัวอักษร?`,`ต้องเริ่มเกมใหม่ คะแนนตอนนี้ ${score.toLocaleString()} จะหายไป`,()=>{K=nk;save('k',K);newGame();msg(`เกมใหม่ ใช้ ${K} ตัวอักษร (ยิ่งน้อยยิ่งง่าย)`)})};
 $('bTap').onclick=()=>{sfx.click();oneTap=!oneTap;save('tap',oneTap);render();msg(oneTap?'แตะครั้งเดียวเก็บทันที':'แตะครั้งแรกเพื่อดูคะแนน แตะซ้ำเพื่อเก็บ')};
 $('wrap').addEventListener('click',e=>{if(e.target===wrap||e.target===bd){if(sel.length){sel=[];render()}}});
 let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(fit,60)});ro.observe(wrap);
