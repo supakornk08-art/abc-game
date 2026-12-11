@@ -48,13 +48,23 @@ button:active,button.on{border-color:var(--dk) var(--hi) var(--hi) var(--dk);box
 button:focus-visible{outline:1px dotted #000;outline-offset:-6px}
 button:disabled{color:var(--sh);text-shadow:1px 1px #fff}
 .menu .sp{flex:1}
+.dd{display:flex;align-items:center;gap:6px;padding-left:4px;white-space:nowrap}
+.dd .sel{position:relative;display:inline-block}
+.dd select{-webkit-appearance:none;appearance:none;font:16px Tahoma,"Segoe UI","Thonburi",sans-serif;color:#000;background:#fff;min-height:40px;padding:0 44px 0 8px;border:2px solid;border-color:var(--sh) var(--hi) var(--hi) var(--sh);box-shadow:inset 1px 1px var(--dk);border-radius:0}
+.dd select:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.dd .sel::after{content:"";position:absolute;top:4px;right:4px;bottom:4px;width:30px;pointer-events:none;background:var(--face) no-repeat center/10px 6px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z'/%3E%3C/svg%3E");border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi)}
 .score{display:flex;align-items:center;gap:10px;padding:0 10px;min-height:40px;font-weight:700;white-space:nowrap}
 .score b{font:700 20px "Courier New",monospace;background:#000;color:#ff2020;padding:1px 6px;letter-spacing:1px}
 </style>
 <div class="menu">
   <button id="bNew">เกมใหม่</button>
   <button id="bUndo" disabled>ย้อน</button>
-  <button id="bK">ตัวอักษร: 5</button>
+  <label class="dd">ระดับ<span class="sel"><select id="sK" aria-label="ระดับความยาก">
+    <option value="3">Easy (3 ตัว)</option>
+    <option value="4">Normal (4 ตัว)</option>
+    <option value="5">Hard (5 ตัว)</option>
+    <option value="6">Very Hard (6 ตัว)</option>
+  </select></span></label>
   <button id="bTap" aria-pressed="false">แตะครั้งเดียว</button>
   <button id="bSnd">เสียง: เปิด</button>
   <span class="sp"></span>
@@ -93,7 +103,7 @@ button:disabled{color:var(--sh);text-shadow:1px 1px #fff}
 .st .f{flex:1}
 .cnt{display:flex;gap:10px;flex-wrap:wrap}
 .cnt i{font-style:normal;font-weight:700}
-@media(max-width:600px){.st{flex-wrap:wrap}.st .f{flex-basis:100%}.menu button{padding:0 10px}}
+@media(max-width:600px){.st{flex-wrap:wrap}.dd{order:5}.st .f{flex-basis:100%}.menu button{padding:0 10px}}
 </style>
 <div class="st">
   <div class="sunk f" id="msg">แตะกลุ่มตัวอักษรเดียวกันที่ติดกัน</div>
@@ -194,7 +204,7 @@ function render(){
   $('sc').textContent=score.toLocaleString();
   $('best').textContent=Math.max(load('best'+K,0),score).toLocaleString();
   $('bUndo').disabled=!hist.length;
-  $('bK').textContent='ตัวอักษร: '+K;
+  $('sK').value=K;
   $('bTap').classList.toggle('on',oneTap);$('bTap').setAttribute('aria-pressed',oneTap);
 }
 bd.addEventListener('click',e=>{
@@ -207,16 +217,21 @@ bd.addEventListener('click',e=>{
 });
 let cfFn=null;
 const inGame=()=>(hist.length>0||score>0)&&!$('dlg').classList.contains('show')&&anyMove();
-function ask(h,p,fn){if(!inGame()){fn();return}$('cfH').textContent=h;$('cfP').textContent=p;cfFn=fn;$('cf').classList.add('show');setTimeout(()=>$('cfN').focus(),0)}
+let cfNo=null;
+function ask(h,p,fn,no){if(!inGame()){fn();return}$('cfH').textContent=h;$('cfP').textContent=p;cfFn=fn;cfNo=no||null;$('cf').classList.add('show');setTimeout(()=>$('cfN').focus(),0)}
 $('cfY').onclick=()=>{sfx.click();$('cf').classList.remove('show');const f=cfFn;cfFn=null;if(f)f()};
-$('cfN').onclick=()=>{sfx.click();$('cf').classList.remove('show');cfFn=null};
+$('cfN').onclick=()=>{sfx.click();$('cf').classList.remove('show');cfFn=null;const n=cfNo;cfNo=null;if(n)n()};
 $('bNew').onclick=()=>{sfx.click();ask('เริ่มเกมใหม่?',`คะแนนตอนนี้ ${score.toLocaleString()} จะหายไป`,newGame)};
 $('bSnd').onclick=()=>{snd=!snd;save('snd',snd);$('bSnd').textContent='เสียง: '+(snd?'เปิด':'ปิด');$('bSnd').classList.toggle('on',!snd);sfx.click()};
 $('bSnd').textContent='เสียง: '+(snd?'เปิด':'ปิด');$('bSnd').classList.toggle('on',!snd);
 $('dNew').onclick=()=>{sfx.click();newGame()};
 $('dClose').onclick=()=>$('dlg').classList.remove('show');
 $('bUndo').onclick=()=>{const h=hist.pop();if(!h)return;g=h.g;score=h.score;sel=[];sfx.undo();$('dlg').classList.remove('show');save('game',{W,H,K,g,score});render();msg('ย้อนกลับ 1 ตา')};
-$('bK').onclick=()=>{sfx.click();const nk=K>=6?3:K+1;ask(`เปลี่ยนเป็น ${nk} ตัวอักษร?`,`ต้องเริ่มเกมใหม่ คะแนนตอนนี้ ${score.toLocaleString()} จะหายไป`,()=>{K=nk;save('k',K);newGame();msg(`เกมใหม่ ใช้ ${K} ตัวอักษร (ยิ่งน้อยยิ่งง่าย)`)})};
+const LV={3:'Easy',4:'Normal',5:'Hard',6:'Very Hard'};
+$('sK').onchange=()=>{sfx.click();const nk=+$('sK').value;if(nk===K)return;
+  ask(`เปลี่ยนเป็นระดับ ${LV[nk]}?`,`ต้องเริ่มเกมใหม่ คะแนนตอนนี้ ${score.toLocaleString()} จะหายไป`,
+    ()=>{K=nk;save('k',K);newGame();msg(`เกมใหม่ ระดับ ${LV[K]} (${K} ตัวอักษร)`)},
+    ()=>{$('sK').value=K})};
 $('bTap').onclick=()=>{sfx.click();oneTap=!oneTap;save('tap',oneTap);render();msg(oneTap?'แตะครั้งเดียวเก็บทันที':'แตะครั้งแรกเพื่อดูคะแนน แตะซ้ำเพื่อเก็บ')};
 $('wrap').addEventListener('click',e=>{if(e.target===wrap||e.target===bd){if(sel.length){sel=[];render()}}});
 let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(fit,60)});ro.observe(wrap);
